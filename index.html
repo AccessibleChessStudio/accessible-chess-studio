@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Accessible Chess Studio | Accessible Chess Championship</title>
+
+    <meta name="description"
+          content="Discover Accessible Chess Championship, an accessible Windows chess game developed by Accessible Chess Studio.">
+
+    <style>
+        :root {
+            --background: #0c1424;
+            --surface: #152239;
+            --surface-light: #1d304b;
+            --gold: #e7bd69;
+            --text: #f5f7fb;
+            --muted: #c0cad9;
+            --border: #35465f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 4px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 10px;
+            background: white;
+            color: black;
+            padding: 12px;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 10px;
+        }
+
+        header {
+            background: #101d32;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navigation {
+            max-width: 1150px;
+            margin: auto;
+            padding: 16px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 19px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 75px 24px;
+        }
+
+        .hero {
+            background:
+                radial-gradient(circle at 80% 20%, #294263 0, transparent 40%),
+                linear-gradient(135deg, #12233c, #0c1424);
+
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            margin: auto;
+            padding: 75px 24px;
+            width: 100%;
+        }
+
+        .label {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.15;
+            max-width: 750px;
+            margin: 15px 0;
+        }
+
+        h2 {
+            font-size: 34px;
+            margin-top: 0;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 18px;
+            max-width: 650px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 23px;
+            background: var(--gold);
+            color: #172033;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 12px 10px 0 0;
+        }
+
+        .button:hover {
+            background: #f3d18b;
+        }
+
+        .button-secondary {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .button-secondary:hover {
+            background: var(--surface);
+        }
+
+        .section-intro {
+            color: var(--muted);
+            max-width: 750px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .card h3 {
+            color: var(--gold);
+            margin-top: 0;
+        }
+
+        .card p {
+            color: var(--muted);
+        }
+
+        .chess-symbol {
+            font-size: 36px;
+            color: var(--gold);
+        }
+
+        .download-section {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .download-section .container {
+            padding-top: 65px;
+            padding-bottom: 65px;
+        }
+
+        .download-note {
+            color: var(--muted);
+        }
+
+        .screenshot-placeholder {
+            min-height: 190px;
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--muted);
+            padding: 25px;
+        }
+
+        footer {
+            background: #09101d;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 35px 20px;
+            color: var(--muted);
+        }
+
+        footer strong {
+            color: var(--gold);
+        }
+
+        @media (max-width: 700px) {
+            .navigation {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .container {
+                padding: 55px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+    <div class="navigation">
+
+        <a class="brand" href="#home">
+            ♟ Accessible Chess Studio
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#accessibility">Accessibility</a>
+            <a href="#developer">Developer</a>
+            <a href="#screenshots">Screenshots</a>
+            <a href="#download">Download</a>
+        </nav>
+
+    </div>
+</header>
+
+<main id="main">
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <span class="label">Welcome to Accessible Chess Studio</span>
+
+            <h1>
+                Chess should be accessible to everyone.
+            </h1>
+
+            <p>
+                Discover Accessible Chess Championship, a Windows
+                chess application designed to bring blind, visually
+                impaired and sighted players together.
+            </p>
+
+            <a class="button" href="#download">
+                Explore Windows Download
+            </a>
+
+            <a class="button button-secondary" href="#about">
+                Discover Our Game
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="container" id="about">
+
+        <span class="label">About Our Game</span>
+
+        <h2>Accessible Chess Championship</h2>
+
+        <p class="section-intro">
+            Accessible Chess Championship is a Windows desktop
+            chess game developed to make chess more accessible
+            and enjoyable for different types of players.
+
+            Our goal is to create an inclusive chess experience
+            where accessibility and enjoyable gameplay work together.
+        </p>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="container" id="features">
+
+        <span class="label">Game Features</span>
+
+        <h2>Explore the Game</h2>
+
+        <p class="section-intro">
+            Enjoy chess through different playing options
+            and accessibility-focused features.
+        </p>
+
+        <div class="grid">
+
+            <article class="card">
+                <div class="chess-symbol" aria-hidden="true">♞</div>
+                <h3>Play Against Computer</h3>
+                <p>
+                    Challenge the computer and choose your
+                    playing side.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="chess-symbol" aria-hidden="true">♟</div>
+                <h3>Two-Player Chess</h3>
+                <p>
+                    Enjoy a chess match with another player.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="chess-symbol" aria-hidden="true">♜</div>
+                <h3>Chess Experience</h3>
+                <p>
+                    Enjoy traditional chess gameplay with
+                    accessible controls.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ACCESSIBILITY -->
+
+    <section class="container" id="accessibility">
+
+        <span class="label">Accessibility First</span>
+
+        <h2>Designed with Accessibility in Mind</h2>
+
+        <p class="section-intro">
+            Accessibility is an important part of our project.
+            We aim to make the chess experience easier to navigate
+            and enjoy.
+        </p>
+
+        <div class="grid">
+
+            <article class="card">
+                <h3>Voice Announcements</h3>
+                <p>
+                    Voice announcements help players hear
+                    important menus and chess moves.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Keyboard Navigation</h3>
+                <p>
+                    Keyboard controls support players who
+                    prefer not to depend on a mouse.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Voice Mode Settings</h3>
+                <p>
+                    Players can enable or disable the
+                    accessibility voice mode.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- DEVELOPER -->
+
+    <section class="container" id="developer">
+
+        <span class="label">About the Developer</span>
+
+        <h2>Meet the Developer</h2>
+
+        <div class="card">
+
+            <h3>Gylak Galson</h3>
+
+            <p>
+                Developer of Accessible Chess Championship.
+            </p>
+
+            <p>
+                Accessible Chess Studio is the project studio
+                behind this initiative, focused on building
+                accessible and inclusive chess experiences.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREENSHOTS -->
+
+    <section class="container" id="screenshots">
+
+        <span class="label">Inside the Game</span>
+
+        <h2>Game Screenshots</h2>
+
+        <p class="section-intro">
+            Take a look inside Accessible Chess Championship.
+            Actual application screenshots will be displayed here.
+        </p>
+
+        <div class="grid">
+
+            <div class="screenshot-placeholder">
+                Game opening interface screenshot will appear here.
+            </div>
+
+            <div class="screenshot-placeholder">
+                Chess gameplay screenshot will appear here.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DOWNLOAD -->
+
+    <section class="download-section" id="download">
+
+        <div class="container">
+
+            <span class="label">Get the Game</span>
+
+            <h2>Accessible Chess Championship</h2>
+
+            <p>
+                Windows PC Application
+            </p>
+
+            <p>
+                Current release: Version 11
+            </p>
+
+            <a class="button"
+               href="https://github.com/AccessibleChessStudio/accessible-chess-studio/releases"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                View Windows Downloads
+            </a>
+
+            <p class="download-note">
+                The Windows application download will be
+                available here after our first release is published.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        <strong>Accessible Chess Studio</strong>
+    </p>
+
+    <p>
+        Developed by Gylak Galson
+    </p>
+
+    <p>
+        Accessible Chess Championship |
+        Version 11 |
+        Windows PC
+    </p>
+
+    <p>
+        © 2026 Accessible Chess Studio.
+        All rights reserved.
+    </p>
